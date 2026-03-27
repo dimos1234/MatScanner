@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cut-Plan Optimizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <h1>Cut-Plan Optimizer</h1>
+            <p>Minimize scrap waste with First Fit Decreasing bin packing.</p>
+        </header>
+
+        <!-- Error banner -->
+        <div id="error-banner" class="error-banner"></div>
+
+        <!-- Inputs -->
+        <div class="input-row">
+            <!-- Stock length -->
+            <div class="card">
+                <h2>Stock Length</h2>
+                <label for="stock-length">Standard length (ft)</label>
+                <input type="number" id="stock-length" value="20" min="1" step="0.5">
+            </div>
+
+            <!-- Cuts table -->
+            <div class="card">
+                <h2>Required Cuts</h2>
+                <table class="cuts-table">
+                    <thead>
+                        <tr>
+                            <th>Cut Length (ft)</th>
+                            <th>Quantity</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuts-body">
+                        <!-- Rows added by JS -->
+                    </tbody>
+                </table>
+                <div class="btn-row mt-12">
+                    <button class="btn btn-secondary" onclick="addRow()">Add Row</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimize button -->
+        <div style="margin-top: 16px;">
+            <button id="btn-optimize" class="btn btn-primary" onclick="optimize()">Optimize Cut Plan</button>
+        </div>
+
+        <!-- Results (hidden until computed) -->
+        <div id="results">
+
+            <!-- Metrics -->
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="value" id="metric-pieces">-</div>
+                    <div class="label">Stock Pieces Needed</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value" id="metric-yield">-</div>
+                    <div class="label">Overall Yield</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value" id="metric-waste">-</div>
+                    <div class="label">Total Waste</div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="card">
+                <h2>Cut Plan</h2>
+                <div id="chart"></div>
+            </div>
+
+            <!-- Floor cut sheet -->
+            <div class="card">
+                <h2>Floor Cut Sheet</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+                    Print this for the workshop floor.
+                </p>
+                <table class="sheet-table">
+                    <thead>
+                        <tr>
+                            <th>Stock Piece</th>
+                            <th>Cut #</th>
+                            <th>Length</th>
+                            <th>Start</th>
+                            <th>End</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sheet-body"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
